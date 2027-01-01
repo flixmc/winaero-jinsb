@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "3.0.0",
+   "version": "3.1.0",
    "author": "Winaero",
    "description": "Authentic iOS 6 Skeuomorphic Slide to Unlock bar with draggable knob, shimmer text, and camera grabber",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-3.0.0.json",
-   "sha256": "4ff44b22fbdc4cbeaa750339c05fa02adf33e7a6547976aae5015f1ca9fcac77"
+   "file": "packages/com.winaero.slidetounlock-3.1.0.json",
+   "sha256": "e9243de3ccd2698ff85c63b976ed9f6485b0cdf6c90f8d659cb21bcf7dde3fa8"
   }
  ],
  "icon": "icon.png"
