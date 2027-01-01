@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "6.1.0",
+   "version": "6.2.0",
    "author": "Winaero",
    "description": "Authentic iOS 6 Slide to Unlock with separated textures, AOD hide, camera swipe, and swipe-up lock",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-6.1.0.json",
-   "sha256": "ebbb5d96e56ced3b5309ced7cb21e3feb390be953b0ab9ebaa36651b6085b095"
+   "file": "packages/com.winaero.slidetounlock-6.2.0.json",
+   "sha256": "d93a0e7baa757eafb57ea34c7d0285e320d83a0ac8356242fea8e55fcd140643"
   }
  ],
  "icon": "icon.png"
