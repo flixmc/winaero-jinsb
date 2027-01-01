@@ -3,6 +3,16 @@
  "description": "Custom tweaks for jinsb",
  "packages": [
   {
+   "id": "com.winaero.harlemshake",
+   "name": "HarlemShake",
+   "version": "1.0.0",
+   "author": "Winaero",
+   "description": "Port of the legendary Cydia tweak! Shake your iPhone to start the Harlem Shake on your Home Screen",
+   "section": "Tweaks",
+   "file": "packages/com.winaero.harlemshake-1.0.0.json",
+   "sha256": "8ea6cb3fb8c8d76129a96504551cf4671b13a04322be73996e74179808aebb55"
+  },
+  {
    "id": "com.winaero.roundicons",
    "name": "RoundIcons",
    "version": "2.0.0",
@@ -12,16 +22,6 @@
    "file": "packages/com.winaero.roundicons-2.0.0.json",
    "sha256": "62db164522aba67469bb1aa6d7b965e8238d3fac7fa85ad10f0f23278b3a1671",
    "icon": "icons/com.winaero.roundicons.png"
-  },
-  {
-   "id": "com.winaero.slidetounlock",
-   "name": "SlideToUnlock",
-   "version": "8.0.0",
-   "author": "Winaero",
-   "description": "Authentic iOS 6 Skeuomorphic Slide to Unlock with 3x Retina textures, AOD hide, and camera swipe",
-   "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-8.0.0.json",
-   "sha256": "889c1047b1fee4d0386baae8711be46fc19274e9dba227ac98e4d56c1369dc2b"
   }
  ],
  "icon": "icon.png"
