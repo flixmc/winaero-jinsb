@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "7.4.0",
+   "version": "7.6.0",
    "author": "Winaero",
-   "description": "Clean vector iOS 6 Slide to Unlock - instant Lock Screen sync and working camera",
+   "description": "Clean vector iOS 6 Slide to Unlock - instant wake hook, swipe-up block, and camera diagnostics",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-7.4.0.json",
-   "sha256": "28ab7db60fe0669a660b18cd2229a38ffbb2af4239479ae7f85e1e91365bec4e"
+   "file": "packages/com.winaero.slidetounlock-7.6.0.json",
+   "sha256": "d61d035a5a55069383ef0977a39962e78a9a689daa608c43c0465ea8e63ab0d0"
   }
  ],
  "icon": "icon.png"
