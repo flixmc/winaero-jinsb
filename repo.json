@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "author": "Winaero",
-   "description": "Port of the legendary Cydia tweak! Shake your iPhone to start the Harlem Shake on your Home Screen",
+   "description": "Authentic 28s Harlem Shake: 14.5s solo circle dance -> full screen 360 spin, wallpaper shake & built-in music!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-1.0.0.json",
-   "sha256": "8ea6cb3fb8c8d76129a96504551cf4671b13a04322be73996e74179808aebb55"
+   "file": "packages/com.winaero.harlemshake-2.0.0.json",
+   "sha256": "65409cb8b081844b08e8694364802390dd79f08a957be72401bd0e63e5fda47b"
   },
   {
    "id": "com.winaero.roundicons",
