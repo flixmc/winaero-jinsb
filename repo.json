@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "2.4.0",
+   "version": "2.5.0",
    "author": "Winaero",
-   "description": "30s Harlem Shake (16s solo -> 360 spin & wallpaper shake). For audio: turn OFF 'Stay without jinsb' in jinsb settings and keep jinsb in background!",
+   "description": "30s Harlem Shake (16s solo -> 360 spin & wallpaper shake)! Audio Guide: 1) Open Apple Shortcuts -> create a shortcut named 'HarlemShake' with 'File (harlem.mp3)' + 'Play Sound'. 2) Enable 'Play Sound via Shortcuts' in tweak settings and shake your iPhone!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-2.4.0.json",
-   "sha256": "2c331b1e91c803e61e429b06913fa5dea8e8081ecd1663e68ea11b31fdc30e69"
+   "file": "packages/com.winaero.harlemshake-2.5.0.json",
+   "sha256": "73de26c98550d4e5dc3cda9e25a999602dfd08bc45135251d077525175876701"
   },
   {
    "id": "com.winaero.roundicons",
