@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "7.6.1",
+   "version": "8.0.0",
    "author": "Winaero",
-   "description": "Clean vector iOS 6 Slide to Unlock - instant wake hook, swipe-up block, and camera diagnostics",
+   "description": "Authentic iOS 6 Skeuomorphic Slide to Unlock with 3x Retina textures, AOD hide, and camera swipe",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-7.6.1.json",
-   "sha256": "f26466446dc6dd25991898071d2b52230e70b76102514277b8d8b1137a0da3de"
+   "file": "packages/com.winaero.slidetounlock-8.0.0.json",
+   "sha256": "889c1047b1fee4d0386baae8711be46fc19274e9dba227ac98e4d56c1369dc2b"
   }
  ],
  "icon": "icon.png"
