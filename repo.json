@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "2.5.0",
+   "version": "2.5.1",
    "author": "Winaero",
-   "description": "30s Harlem Shake (16s solo -> 360 spin & wallpaper shake)! Audio Guide: 1) Open Apple Shortcuts -> create a shortcut named 'HarlemShake' with 'File (harlem.mp3)' + 'Play Sound'. 2) Enable 'Play Sound via Shortcuts' in tweak settings and shake your iPhone!",
+   "description": "30s Harlem Shake (16s solo -> 360 spin & wallpaper shake)! Audio Guide: 1) Go to my GitHub repo page (flixmc/winaero-jinsb) and download 'harlem.mp3'. 2) Open Apple Shortcuts -> create a shortcut named 'HarlemShake' with 'File (harlem.mp3)' + 'Play Sound'. 3) Enable 'Play Sound via Shortcuts' in tweak settings and shake your iPhone!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-2.5.0.json",
-   "sha256": "73de26c98550d4e5dc3cda9e25a999602dfd08bc45135251d077525175876701"
+   "file": "packages/com.winaero.harlemshake-2.5.1.json",
+   "sha256": "c93a1f4ab35c1defa1771f59f185182ded86743fff578f88f5abe918de30485e"
   },
   {
    "id": "com.winaero.roundicons",
