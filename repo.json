@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "2.0.0",
+   "version": "2.0.1",
    "author": "Winaero",
    "description": "Authentic 28s Harlem Shake: 14.5s solo circle dance -> full screen 360 spin, wallpaper shake & built-in music!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-2.0.0.json",
-   "sha256": "65409cb8b081844b08e8694364802390dd79f08a957be72401bd0e63e5fda47b"
+   "file": "packages/com.winaero.harlemshake-2.0.1.json",
+   "sha256": "07f7235b92a43efee21fc81cec701cfce37cb293d80f446ac92539c73def464d"
   },
   {
    "id": "com.winaero.roundicons",
