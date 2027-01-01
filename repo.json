@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "5.0.1",
+   "version": "6.1.0",
    "author": "Winaero",
-   "description": "Authentic iOS 6 Skeuomorphic Slide to Unlock bar with 3x Retina textures and camera swipe",
+   "description": "Authentic iOS 6 Slide to Unlock with separated textures, AOD hide, camera swipe, and swipe-up lock",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-5.0.1.json",
-   "sha256": "000b1e929e69b468f5cb8c228091527d11e84b790b3adb4e70d5b9f15acedb12"
+   "file": "packages/com.winaero.slidetounlock-6.1.0.json",
+   "sha256": "ebbb5d96e56ced3b5309ced7cb21e3feb390be953b0ab9ebaa36651b6085b095"
   }
  ],
  "icon": "icon.png"
