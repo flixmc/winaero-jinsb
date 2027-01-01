@@ -1,0 +1,20 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.1",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "radiusRatio",
+   "title": "Roundness (0.5 = Circle)",
+   "kind": "slider",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.5
+  }
+ ],
+ "script": "let enabled = true;\n\nfunction roundView(view, ratio) {\n    if (!view) return;\n    let frame = view.frame();\n    let w = frame[2];\n    if (w <= 10) return;\n\n    let r = w * ratio;\n    let layer = view.layer();\n    if (layer) {\n        layer.setCornerRadius_(r);\n        layer.setMasksToBounds_(true);\n        layer.setCornerCurve_(ratio >= 0.48 ? \"circular\" : \"continuous\");\n    }\n    view.setClipsToBounds_(true);\n\n    let subs = view.subviews();\n    if (subs) {\n        for (let i = 0; i < subs.length; i++) {\n            let subLayer = subs[i].layer();\n            if (subLayer) {\n                subLayer.setCornerRadius_(r);\n                subLayer.setMasksToBounds_(true);\n                subLayer.setCornerCurve_(ratio >= 0.48 ? \"circular\" : \"continuous\");\n            }\n            subs[i].setClipsToBounds_(true);\n        }\n    }\n}\n\nfunction applyAll() {\n    let ratio = enabled ? (pref(\"radiusRatio\") || 0.5) : 0.2237;\n    let targets = [\"SBIconImageView\", \"SBIconView\"];\n    for (let t = 0; t < targets.length; t++) {\n        let list = views(targets[t]);\n        if (!list) continue;\n        for (let i = 0; i < list.length; i++) {\n            roundView(list[i], ratio);\n        }\n    }\n}\n\nhook(\"SBIconImageView\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (enabled) {\n        roundView(self, pref(\"radiusRatio\") || 0.5);\n    }\n});\n\nonPrefs(() => applyAll());\nonSwitch((on) => {\n    enabled = on;\n    applyAll();\n});\n\nlog(\"[RoundIcons] Loaded! Icons found: \" + (views(\"SBIconImageView\") ? views(\"SBIconImageView\").length : 0));\napplyAll();\n"
+}

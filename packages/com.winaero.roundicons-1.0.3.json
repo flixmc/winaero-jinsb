@@ -1,0 +1,20 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.3",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "radiusRatio",
+   "title": "Roundness (0.5 = Circle)",
+   "kind": "slider",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.5
+  }
+ ],
+ "script": "let enabled = true;\n\nfunction roundLayerDeep(layer, r, depth) {\n    if (!layer || depth > 4) return;\n    let b = layer.bounds();\n    if (b && b[2] > 20 && b[3] > 20) {\n        layer.setCornerRadius_(r);\n        layer.setMasksToBounds_(true);\n        layer.setCornerCurve_(\"circular\");\n        if (layer.mask()) {\n            layer.setMask_(null);\n        }\n    }\n    let sublayers = layer.sublayers();\n    if (sublayers) {\n        for (let i = 0; i < sublayers.length; i++) {\n            roundLayerDeep(sublayers[i], r, depth + 1);\n        }\n    }\n}\n\nfunction roundIconImageOnly(view, ratio, depth) {\n    if (!view || depth > 3) return;\n    let b = view.bounds();\n    let w = b[2];\n    let h = b[3];\n    // Скругляем только саму иконку, строго по меньшей стороне квадрата\n    if (w > 20 && h > 20) {\n        let side = Math.min(w, h);\n        let r = side * ratio;\n        view.setClipsToBounds_(true);\n        roundLayerDeep(view.layer(), r, 0);\n    }\n    let subs = view.subviews();\n    if (subs) {\n        for (let i = 0; i < subs.length; i++) {\n            roundIconImageOnly(subs[i], ratio, depth + 1);\n        }\n    }\n}\n\nfunction applyAll() {\n    let ratio = enabled ? (pref(\"radiusRatio\") || 0.5) : 0.2237;\n    // Трогаем ТОЛЬКО SBIconImageView, чтобы не обрезать текст в SBIconView\n    let list = views(\"SBIconImageView\");\n    if (!list) return;\n    for (let i = 0; i < list.length; i++) {\n        roundIconImageOnly(list[i], ratio, 0);\n    }\n}\n\nhook(\"SBIconImageView\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (enabled) {\n        roundIconImageOnly(self, pref(\"radiusRatio\") || 0.5, 0);\n    }\n});\n\nonPrefs(() => applyAll());\nonSwitch((on) => {\n    enabled = on;\n    applyAll();\n});\n\napplyAll();\n"
+}

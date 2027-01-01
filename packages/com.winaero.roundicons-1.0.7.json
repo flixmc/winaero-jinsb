@@ -1,0 +1,26 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.7",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular with optional Liquid Glass toggle",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "radiusRatio",
+   "title": "Roundness (0.5 = Circle)",
+   "kind": "slider",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.5
+  },
+  {
+   "key": "disableGlass",
+   "title": "Disable Liquid Glass",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "let enabled = true;\n\nfunction isFolder(view) {\n    if (!view) return true;\n    let folderCls = cls(\"SBFolderIconImageView\");\n    if (folderCls && view.isKindOfClass_(folderCls)) return true;\n    let desc = String(view.description ? view.description() : \"\");\n    return desc.indexOf(\"Folder\") !== -1;\n}\n\nfunction applyPerfectCircleMask(layer, w, h, ratio) {\n    if (!layer) return;\n    if (ratio >= 0.48) {\n        let shapeCls = cls(\"CAShapeLayer\");\n        let pathCls = cls(\"UIBezierPath\");\n        if (shapeCls && pathCls) {\n            let mask = shapeCls.layer();\n            let side = Math.min(w, h);\n            let x = (w - side) / 2.0;\n            let y = (h - side) / 2.0;\n            let bezier = pathCls.bezierPathWithOvalInRect_([x, y, side, side]);\n            mask.setPath_(bezier.CGPath());\n            layer.setMask_(mask);\n            return;\n        }\n    }\n    // Если ползунок меньше 0.48 или выключен — снимаем маску и ставим обычный радиус\n    layer.setMask_(null);\n    layer.setCornerRadius_(Math.min(w, h) * ratio);\n    layer.setMasksToBounds_(true);\n    layer.setCornerCurve_(\"continuous\");\n}\n\nfunction stripGlassEverywhere(view, hideGlass) {\n    if (!view || isFolder(view)) return;\n    if (hideGlass && typeof view.sbh_removeGlass === \"function\") {\n        try { view.sbh_removeGlass(); } catch (e) {}\n    }\n\n    // Проверяем слои самой иконки и её родителя (SBIconView)\n    let targets = [view];\n    let sv = view.superview();\n    if (sv) targets.push(sv);\n\n    for (let t = 0; t < targets.length; t++) {\n        let target = targets[t];\n        let subs = target.subviews();\n        if (subs) {\n            for (let i = 0; i < subs.length; i++) {\n                let sub = subs[i];\n                if (sub === view) continue;\n                let desc = String(sub.description ? sub.description() : \"\");\n                if (desc.indexOf(\"Glass\") !== -1 || desc.indexOf(\"Rim\") !== -1 || desc.indexOf(\"Specular\") !== -1 || desc.indexOf(\"Highlight\") !== -1 || desc.indexOf(\"Platter\") !== -1) {\n                    // Не трогаем фон папок и док-бар\n                    if (desc.indexOf(\"Folder\") === -1 && desc.indexOf(\"Dock\") === -1) {\n                        sub.setHidden_(hideGlass);\n                        sub.setAlpha_(hideGlass ? 0.0 : 1.0);\n                    }\n                }\n            }\n        }\n        let l = target.layer();\n        if (l) {\n            if (hideGlass && typeof l.setBorderWidth_ === \"function\") l.setBorderWidth_(0);\n            let sublayers = l.sublayers();\n            if (sublayers) {\n                for (let j = 0; j < sublayers.length; j++) {\n                    let sl = sublayers[j];\n                    let sdesc = String(sl.description ? sl.description() : \"\");\n                    if (sdesc.indexOf(\"Glass\") !== -1 || sdesc.indexOf(\"Rim\") !== -1 || sdesc.indexOf(\"CABackdropLayer\") !== -1 || sdesc.indexOf(\"CAGradientLayer\") !== -1) {\n                        sl.setHidden_(hideGlass);\n                        sl.setOpacity_(hideGlass ? 0.0 : 1.0);\n                    }\n                }\n            }\n        }\n    }\n}\n\nfunction updateIcon(view, ratio, hideGlass) {\n    if (!view || isFolder(view)) return;\n    let b = view.bounds();\n    let w = b[2];\n    let h = b[3];\n    if (w < 10 || h < 10 || w > 150 || h > 150) return;\n\n    applyPerfectCircleMask(view.layer(), w, h, ratio);\n    stripGlassEverywhere(view, hideGlass);\n}\n\nfunction applyAll() {\n    let ratio = enabled ? (pref(\"radiusRatio\") || 0.5) : 0.2237;\n    let hideGlass = enabled ? Boolean(pref(\"disableGlass\")) : false;\n\n    let list = views(\"SBIconImageView\");\n    if (!list) return;\n    for (let i = 0; i < list.length; i++) {\n        updateIcon(list[i], ratio, hideGlass);\n    }\n}\n\nhook(\"SBIconImageView\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (enabled) {\n        updateIcon(self, pref(\"radiusRatio\") || 0.5, Boolean(pref(\"disableGlass\")));\n    }\n});\n\nonPrefs(() => applyAll());\nonSwitch((on) => {\n    enabled = on;\n    applyAll();\n});\n\n// Выводим в лог jinsb структуру первой иконки, чтобы увидеть все её слои\nlet sample = views(\"SBIconImageView\");\nif (sample && sample.length > 0) {\n    for (let k = 0; k < sample.length; k++) {\n        if (!isFolder(sample[k])) {\n            log(\"[RoundIcons] Icon subviews: \" + String(sample[k].subviews()));\n            log(\"[RoundIcons] Icon sublayers: \" + String(sample[k].layer().sublayers()));\n            break;\n        }\n    }\n}\n\napplyAll();\n"
+}

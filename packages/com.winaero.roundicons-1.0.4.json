@@ -1,0 +1,26 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.4",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular with optional Liquid Glass toggle",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "radiusRatio",
+   "title": "Roundness (0.5 = Circle)",
+   "kind": "slider",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.5
+  },
+  {
+   "key": "disableGlass",
+   "title": "Disable Liquid Glass",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "let enabled = true;\n\nfunction handleGlass(view, hideGlass) {\n    if (!view) return;\n    // Пробуем стандартный метод iOS 27 для снятия стекла, если он есть у объекта\n    if (hideGlass && typeof view.sbh_removeGlass === \"function\") {\n        try { view.sbh_removeGlass(); } catch (e) {}\n    }\n    let subs = view.subviews();\n    if (!subs) return;\n    for (let i = 0; i < subs.length; i++) {\n        let sub = subs[i];\n        let desc = String(sub.description ? sub.description() : \"\");\n        if (desc.indexOf(\"Glass\") !== -1 || desc.indexOf(\"Platter\") !== -1 || desc.indexOf(\"Specular\") !== -1) {\n            sub.setHidden_(hideGlass);\n            sub.setAlpha_(hideGlass ? 0.0 : 1.0);\n        }\n    }\n}\n\nfunction roundLayerDeep(layer, r, depth) {\n    if (!layer || depth > 3) return;\n    let b = layer.bounds();\n    // Скругляем от 8px (чтобы зацепить даже миниатюры в папках), но не трогаем гигантские контейнеры (> 160px)\n    if (b && b[2] >= 8 && b[3] >= 8 && b[2] <= 160 && b[3] <= 160) {\n        layer.setCornerRadius_(r);\n        layer.setMasksToBounds_(true);\n        layer.setCornerCurve_(\"circular\");\n    }\n    let sublayers = layer.sublayers();\n    if (sublayers) {\n        for (let i = 0; i < sublayers.length; i++) {\n            roundLayerDeep(sublayers[i], r, depth + 1);\n        }\n    }\n}\n\nfunction roundIconView(view, ratio, hideGlass, depth) {\n    if (!view || depth > 2) return;\n    let b = view.bounds();\n    let w = b[2];\n    let h = b[3];\n\n    // Игнорируем большие контейнеры вроде открытой папки (> 160px)\n    if (w > 160 || h > 160) return;\n\n    if (w >= 8 && h >= 8) {\n        let side = Math.min(w, h);\n        let r = side * ratio;\n        view.setClipsToBounds_(true);\n        roundLayerDeep(view.layer(), r, 0);\n        if (depth === 0) {\n            handleGlass(view, hideGlass);\n        }\n    }\n\n    let subs = view.subviews();\n    if (subs) {\n        for (let i = 0; i < subs.length; i++) {\n            roundIconView(subs[i], ratio, hideGlass, depth + 1);\n        }\n    }\n}\n\nfunction applyAll() {\n    let ratio = enabled ? (pref(\"radiusRatio\") || 0.5) : 0.2237;\n    let hideGlass = enabled ? Boolean(pref(\"disableGlass\")) : false;\n\n    // Основные иконки + миниатюры внутри папок и App Library\n    let targets = [\"SBIconImageView\", \"SBIconGridImageView\", \"SBFolderIconImageView\"];\n    for (let t = 0; t < targets.length; t++) {\n        let list = views(targets[t]);\n        if (!list) continue;\n        for (let i = 0; i < list.length; i++) {\n            // Для самой подложки закрытой папки скругляем по ratio, но не прячем её стекло, если не включено\n            roundIconView(list[i], ratio, hideGlass, 0);\n        }\n    }\n}\n\nhook(\"SBIconImageView\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (enabled) {\n        roundIconView(self, pref(\"radiusRatio\") || 0.5, Boolean(pref(\"disableGlass\")), 0);\n    }\n});\n\nonPrefs(() => applyAll());\nonSwitch((on) => {\n    enabled = on;\n    applyAll();\n});\n\napplyAll();\n"
+}

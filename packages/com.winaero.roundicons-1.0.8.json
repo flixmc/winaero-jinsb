@@ -1,0 +1,26 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.8",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular with optional Liquid Glass toggle",
+ "section": "Tweaks",
+ "prefs": [
+  {
+   "key": "radiusRatio",
+   "title": "Roundness (0.5 = Circle)",
+   "kind": "slider",
+   "min": 0.1,
+   "max": 0.5,
+   "step": 0.05,
+   "default": 0.5
+  },
+  {
+   "key": "disableGlass",
+   "title": "Disable Liquid Glass",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "let enabled = true;\n\nfunction isFolder(view) {\n    if (!view) return true;\n    let folderCls = cls(\"SBFolderIconImageView\");\n    if (folderCls && view.isKindOfClass_(folderCls)) return true;\n    let desc = String(view.description ? view.description() : \"\");\n    return desc.indexOf(\"Folder\") !== -1;\n}\n\nfunction applyPerfectCircleMask(layer, w, h, ratio) {\n    if (!layer) return;\n    if (ratio >= 0.48) {\n        let shapeCls = cls(\"CAShapeLayer\");\n        let pathCls = cls(\"UIBezierPath\");\n        if (shapeCls && pathCls) {\n            let mask = shapeCls.layer();\n            let side = Math.min(w, h);\n            let x = (w - side) / 2.0;\n            let y = (h - side) / 2.0;\n            let bezier = pathCls.bezierPathWithOvalInRect_([x, y, side, side]);\n            mask.setPath_(bezier.CGPath());\n            layer.setMask_(mask);\n            return;\n        }\n    }\n    layer.setMask_(null);\n    layer.setCornerRadius_(Math.min(w, h) * ratio);\n    layer.setMasksToBounds_(true);\n    layer.setCornerCurve_(\"continuous\");\n}\n\nfunction stripGlassEverywhere(view, hideGlass) {\n    if (!view || isFolder(view)) return;\n    if (hideGlass && typeof view.sbh_removeGlass === \"function\") {\n        try { view.sbh_removeGlass(); } catch (e) {}\n    }\n\n    let l = view.layer();\n    if (l && hideGlass) {\n        if (typeof l.setBorderWidth_ === \"function\") l.setBorderWidth_(0);\n        if (typeof l.setShadowOpacity_ === \"function\") l.setShadowOpacity_(0);\n        if (typeof l.setFilters_ === \"function\") l.setFilters_(null);\n        if (typeof l.setCompositingFilter_ === \"function\") l.setCompositingFilter_(null);\n    }\n\n    let sv = view.superview();\n    if (sv) {\n        let svDesc = String(sv.description ? sv.description() : \"\");\n        if (svDesc.indexOf(\"Folder\") === -1 && svDesc.indexOf(\"Dock\") === -1) {\n            let sl = sv.layer();\n            if (sl && hideGlass) {\n                if (typeof sl.setShadowOpacity_ === \"function\") sl.setShadowOpacity_(0);\n                if (typeof sl.setBorderWidth_ === \"function\") sl.setBorderWidth_(0);\n            }\n        }\n    }\n}\n\nfunction updateIcon(view, ratio, hideGlass) {\n    if (!view || isFolder(view)) return;\n    let b = view.bounds();\n    let w = b[2];\n    let h = b[3];\n    if (w < 10 || h < 10 || w > 150 || h > 150) return;\n\n    applyPerfectCircleMask(view.layer(), w, h, ratio);\n    stripGlassEverywhere(view, hideGlass);\n}\n\nfunction applyAll() {\n    let ratio = enabled ? (pref(\"radiusRatio\") || 0.5) : 0.2237;\n    let hideGlass = enabled ? Boolean(pref(\"disableGlass\")) : false;\n\n    let list = views(\"SBIconImageView\");\n    if (!list) return;\n    for (let i = 0; i < list.length; i++) {\n        updateIcon(list[i], ratio, hideGlass);\n    }\n}\n\nhook(\"SBIconImageView\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (enabled) {\n        updateIcon(self, pref(\"radiusRatio\") || 0.5, Boolean(pref(\"disableGlass\")));\n    }\n});\n\nonPrefs(() => applyAll());\nonSwitch((on) => {\n    enabled = on;\n    applyAll();\n});\n\napplyAll();\n"
+}

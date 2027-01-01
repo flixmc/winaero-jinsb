@@ -1,0 +1,10 @@
+{
+ "id": "com.winaero.roundicons",
+ "name": "RoundIcons",
+ "version": "1.0.0",
+ "author": "Winaero",
+ "description": "Makes home screen app icons circular",
+ "section": "Tweaks",
+ "prefs": [],
+ "script": "// Hello - a starting point. The script runs once when the tweak starts; what it sets up stays.\nlog(\"hello from\", device.model, \"on iOS\", device.system);\n\n// A class of SpringBoard, a class method, a property, a struct (a flat array of numbers).\nconst screen = cls(\"UIScreen\").mainScreen();\nlog(\"screen\", screen.bounds());                         // [x, y, width, height]\n\n// The views of a class that are on screen now.\nfor (const dock of views(\"SBFloatingDockPlatterView\")) log(\"dock at\", dock.frame());\n\n// A hook: (self, orig, ...arguments). orig() calls the original with the same arguments, orig(a, b) with others.\n// A hooked method must be one SpringBoard calls on its main thread.\nhook(\"SBIconView\", \"setIconLabelAlpha:\", (self, orig, alpha) => {\n  orig(pref(\"enabled\") ? alpha * Number(pref(\"amount\")) / 100 : alpha);\n});\n\n// Settings changed in the app, the tweak's switch, timers.\nonPrefs(() => log(\"settings changed:\", pref(\"text\"), pref(\"mode\")));\nonSwitch(on => log(\"switched\", on ? \"on\" : \"off\"));\nafter(2, () => log(\"two seconds later\"));\n"
+}

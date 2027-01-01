@@ -1,0 +1,18 @@
+{
+ "name": "Winaero's Repo",
+ "description": "Custom tweaks for jinsb",
+ "packages": [
+  {
+   "id": "com.winaero.roundicons",
+   "name": "RoundIcons",
+   "version": "1.0.8",
+   "author": "Winaero",
+   "description": "Makes home screen app icons circular with optional Liquid Glass toggle",
+   "section": "Tweaks",
+   "file": "packages/com.winaero.roundicons-1.0.8.json",
+   "sha256": "7cf8cfadd3976bf352becc25eea6c4fbc9fcd3fe948277e95e08d9bbae24d7c0",
+   "icon": "icons/com.winaero.roundicons.png"
+  }
+ ],
+ "icon": "icon.png"
+}
