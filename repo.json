@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "2.2.0",
+   "version": "2.3.0",
    "author": "Winaero",
-   "description": "Authentic 30s Harlem Shake with original audio, 16.0s solo circle dance, 360 spin & wallpaper shake!",
+   "description": "30s Harlem Shake with native iOS CAF sound engine (AudioToolbox), 16.0s solo & 360 wallpaper spin!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-2.2.0.json",
-   "sha256": "31ed3ab28c7f2c6894947d6ec8aab4ccf0ee396518d2573fe060367598f8359e"
+   "file": "packages/com.winaero.harlemshake-2.3.0.json",
+   "sha256": "4ed3283f4709d0eb883d2e8d6d11cd7f38829a081d8016b1d7aeee1cd96e5f10"
   },
   {
    "id": "com.winaero.roundicons",
