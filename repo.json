@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.roundicons",
    "name": "RoundIcons",
-   "version": "1.0.8",
+   "version": "2.0.0",
    "author": "Winaero",
-   "description": "Makes home screen app icons circular with optional Liquid Glass toggle",
+   "description": "Custom home screen icon shapes (Circle, Teardrop, Hexagon, Diamond, Square)",
    "section": "Tweaks",
-   "file": "packages/com.winaero.roundicons-1.0.8.json",
-   "sha256": "7cf8cfadd3976bf352becc25eea6c4fbc9fcd3fe948277e95e08d9bbae24d7c0",
+   "file": "packages/com.winaero.roundicons-2.0.0.json",
+   "sha256": "62db164522aba67469bb1aa6d7b965e8238d3fac7fa85ad10f0f23278b3a1671",
    "icon": "icons/com.winaero.roundicons.png"
   }
  ],
