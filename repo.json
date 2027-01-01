@@ -16,12 +16,12 @@
   {
    "id": "com.winaero.slidetounlock",
    "name": "SlideToUnlock",
-   "version": "7.0.0",
+   "version": "7.1.0",
    "author": "Winaero",
    "description": "Clean vector iOS 6 Slide to Unlock - functional build (AOD, Camera, Unlock, Swipe Lock)",
    "section": "Tweaks",
-   "file": "packages/com.winaero.slidetounlock-7.0.0.json",
-   "sha256": "45e5b51a4f56511a48c16cbcf9ebbde15350f7f6f962af6b4aa98947f16f06a2"
+   "file": "packages/com.winaero.slidetounlock-7.1.0.json",
+   "sha256": "9546fe7d84d2e78dc36cc754fae69787f83b1f0d756004e21e3fd7aaf6805f1f"
   }
  ],
  "icon": "icon.png"
