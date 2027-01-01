@@ -5,12 +5,12 @@
   {
    "id": "com.winaero.harlemshake",
    "name": "HarlemShake",
-   "version": "2.3.0",
+   "version": "2.4.0",
    "author": "Winaero",
-   "description": "30s Harlem Shake with native iOS CAF sound engine (AudioToolbox), 16.0s solo & 360 wallpaper spin!",
+   "description": "30s Harlem Shake (16s solo -> 360 spin & wallpaper shake). For audio: turn OFF 'Stay without jinsb' in jinsb settings and keep jinsb in background!",
    "section": "Tweaks",
-   "file": "packages/com.winaero.harlemshake-2.3.0.json",
-   "sha256": "4ed3283f4709d0eb883d2e8d6d11cd7f38829a081d8016b1d7aeee1cd96e5f10"
+   "file": "packages/com.winaero.harlemshake-2.4.0.json",
+   "sha256": "2c331b1e91c803e61e429b06913fa5dea8e8081ecd1663e68ea11b31fdc30e69"
   },
   {
    "id": "com.winaero.roundicons",
