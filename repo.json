@@ -30,8 +30,8 @@
       "author": "Winaero",
       "description": "Transforms Settings -> General -> About into a ColorOS / OxygenOS style device spec dashboard with hardware tiles, storage bar, and serial privacy toggle.",
       "section": "Tweaks",
-      "file": "packages/com.winaero.colorosabout-2.1.0.json",
-      "sha256": "9f0b1857a3780212d4921655762a911dc8ab21ff4fafe87570c5a7c3ed2703fd"
+      "file": "packages/com.winaero.colorosabout-2.2.0.json",
+      "sha256": "c3f78f491796bc20e33d5a2fe46407e0871c73ffcf9b632c007cb81a698657b9"
     }
   ],
   "icon": "icon.png"
