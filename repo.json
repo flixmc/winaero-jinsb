@@ -26,13 +26,12 @@
   {
       "id": "com.winaero.colorosabout",
       "name": "ColorOSAbout",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "author": "Winaero",
       "description": "Transforms Settings -> General -> About into a ColorOS / OxygenOS style device spec dashboard with hardware tiles, storage bar, and serial privacy toggle.",
-      "section": "Apps",
-      "app": "com.apple.Preferences",
-      "file": "packages/com.winaero.colorosabout-1.0.0.json",
-      "sha256": "df2d5f7d97fdcef1d578bdcd8f152ce1ea3007deb947afacdc34824a5e14fb41"
+      "section": "Tweaks",
+      "file": "packages/com.winaero.colorosabout-2.1.0.json",
+      "sha256": "b4ea681f93d27066df358a26396980cef04924d2a8b793435327d7d4f4d12884"
     }
   ],
   "icon": "icon.png"
